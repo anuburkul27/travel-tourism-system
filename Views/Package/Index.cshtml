@@ -1,0 +1,95 @@
+﻿@model IEnumerable<TravelTourismManagementSystem.Models.Package>
+
+@{
+    ViewData["Title"] = "Tour Packages";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-primary">
+            🌍 Tour Packages
+        </h2>
+
+        <a asp-action="Create" class="btn btn-success">
+            <i class="fa fa-plus"></i> Add Package
+        </a>
+    </div>
+
+    <div class="row">
+
+        @foreach (var item in Model)
+        {
+            <div class="col-lg-4 col-md-6 mb-4">
+
+                <div class="card shadow h-100 border-0">
+
+                    @if (!string.IsNullOrEmpty(item.ImagePath))
+                    {
+                        <img src="~/images/packages/@item.ImagePath"
+                             asp-append-version="true"
+                             class="card-img-top"
+                             style="height:230px;object-fit:cover;" />
+                    }
+                    else
+                    {
+                        <img src="~/images/packages/default.jpg"
+                             class="card-img-top"
+                             style="height:230px;object-fit:cover;" />
+                    }
+
+                    <div class="card-body">
+
+                        <h4 class="fw-bold text-primary">
+                            @item.PackageName
+                        </h4>
+
+                        <p class="mb-2">
+                            📍 <b>Location :</b> @item.Location
+                        </p>
+
+                        <p class="mb-2">
+                            🕒 <b>Duration :</b> @item.Duration
+                        </p>
+
+                        <h5 class="text-success">
+                            ₹ @item.Price
+                        </h5>
+
+                        <p class="text-muted">
+                            @item.Description
+                        </p>
+
+                    </div>
+
+                    <div class="card-footer bg-white text-center">
+
+                        <a asp-action="Details"
+                           asp-route-id="@item.PackageId"
+                           class="btn btn-primary btn-sm">
+                            Details
+                        </a>
+
+                        <a asp-action="Edit"
+                           asp-route-id="@item.PackageId"
+                           class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
+
+                        <a asp-action="Delete"
+                           asp-route-id="@item.PackageId"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Delete this package?')">
+                            Delete
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>

@@ -1,0 +1,70 @@
+﻿@model IEnumerable<TravelTourismManagementSystem.Models.Hotel>
+
+@{
+    ViewData["Title"] = "Hotels";
+}
+
+<h2 class="text-center mt-4">🏨 Hotels List</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">+ Add Hotel</a>
+</p>
+
+<table class="table table-bordered table-hover shadow-sm">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Image</th>
+            <th>Hotel Name</th>
+            <th>City</th>
+            <th>Price</th>
+            <th>Rating</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <!-- IMAGE COLUMN -->
+                <td>
+                    <img src="~/images/hotels/@item.ImagePath"
+                         width="120"
+                         height="80"
+                         style="object-fit:cover;border-radius:8px;" />
+                </td>
+
+                <td>@item.HotelName</td>
+
+                <td>@item.City</td>
+
+                <td>₹ @item.Price</td>
+
+                <td>@item.Rating ⭐</td>
+
+                <td>
+
+                    <a asp-action="Edit"
+                       asp-route-id="@item.HotelId"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@item.HotelId"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Are you sure?');">
+                        Delete
+                    </a>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

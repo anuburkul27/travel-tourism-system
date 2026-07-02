@@ -1,0 +1,51 @@
+body {
+    background: #f4f8fb;
+    font-family: 'Segoe UI',sans-serif;
+}
+
+.card {
+    transition: .4s;
+    border: none;
+    border-radius: 15px;
+}
+
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 25px rgba(0,0,0,.2);
+    }
+
+    .card img {
+        height: 220px;
+        object-fit: cover;
+    }
+
+.btn {
+    border-radius: 30px;
+}
+
+.navbar {
+    box-shadow: 0 3px 10px rgba(0,0,0,.15);
+}
+
+.hero {
+    height: 650px;
+    background: url('/images/hero.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: white;
+}
+
+    .hero h1 {
+        font-size: 65px;
+        font-weight: bold;
+    }
+
+footer {
+    background: #222;
+    color: white;
+    padding: 40px;
+}

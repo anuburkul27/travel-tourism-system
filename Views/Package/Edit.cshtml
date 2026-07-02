@@ -1,0 +1,40 @@
+﻿@model TravelTourismManagementSystem.Models.Package
+
+<h2>Edit Package</h2>
+
+<form asp-action="Edit">
+
+    <input asp-for="PackageId" type="hidden" />
+
+    <input asp-for="ImagePath" type="hidden" />
+
+    <div class="mb-3">
+        <label>Name</label>
+        <input asp-for="PackageName" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Location</label>
+        <input asp-for="Location" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Duration</label>
+        <input asp-for="Duration" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Price</label>
+        <input asp-for="Price" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Description</label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+
+    <button class="btn btn-primary">
+        Update
+    </button>
+
+</form>

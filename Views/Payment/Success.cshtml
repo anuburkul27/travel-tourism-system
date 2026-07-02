@@ -1,0 +1,25 @@
+﻿@model TravelTourismManagementSystem.Models.Booking
+
+<div class="container mt-5">
+
+    <div class="alert alert-success text-center">
+
+        <h2>✅ Payment Successful</h2>
+
+        <h4>@Model.CustomerName</h4>
+
+        <h5>Amount Paid : ₹@Model.TotalAmount</h5>
+
+        <h5>Status : Paid</h5>
+
+        <a asp-controller="Booking"
+           asp-action="Index"
+           class="btn btn-primary mt-3">
+
+            Back to Booking
+
+        </a>
+
+    </div>
+
+</div>

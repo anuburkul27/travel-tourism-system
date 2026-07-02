@@ -1,0 +1,33 @@
+﻿@model TravelTourismManagementSystem.Models.ErrorViewModel
+
+@{
+    ViewData["Title"] = "Error";
+}
+
+<div class="container mt-5">
+
+    <div class="alert alert-danger">
+
+        <h2>Error</h2>
+
+        <p>
+            An error occurred while processing your request.
+        </p>
+
+        @if (Model != null && Model.ShowRequestId)
+        {
+            <p>
+                <strong>Request ID :</strong>
+                <code>@Model.RequestId</code>
+            </p>
+        }
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="btn btn-primary">
+            Back To Home
+        </a>
+
+    </div>
+
+</div>

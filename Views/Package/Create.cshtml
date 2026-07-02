@@ -1,0 +1,192 @@
+﻿@model TravelTourismManagementSystem.Models.Booking
+
+@{
+    ViewData["Title"] = "Book Tour";
+}
+
+<div class="container mt-5 mb-5">
+
+    <div class="row">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow p-4">
+
+                <h2 class="text-center text-primary mb-4">
+                    Book Your Tour
+                </h2>
+
+                <form asp-action="Create" method="post">
+
+                    <div class="mb-3">
+                        <label>User</label>
+
+                        <select asp-for="CustomerName"
+                                asp-items="ViewBag.Users"
+                                class="form-select">
+                            <option value="">Select User</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Package</label>
+
+                        <select asp-for="PackageId"
+                                asp-items="ViewBag.Packages"
+                                id="PackageId"
+                                class="form-select">
+                            <option value="">Select Package</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Hotel</label>
+
+                        <select asp-for="HotelId"
+                                asp-items="ViewBag.Hotels"
+                                id="HotelId"
+                                class="form-select">
+                            <option value="">Select Hotel</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Persons</label>
+
+                        <input asp-for="Persons"
+                               id="Persons"
+                               class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Travel Date</label>
+
+                        <input asp-for="TravelDate"
+                               type="date"
+                               class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Total Amount</label>
+
+                        <input asp-for="TotalAmount"
+                               id="TotalAmount"
+                               readonly
+                               class="form-control" />
+                    </div>
+
+                    <button class="btn btn-success w-100">
+                        Confirm Booking
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4">
+
+            <div class="card shadow">
+
+                <img id="PackageImage"
+                     src="/images/default.jpg"
+                     class="card-img-top"
+                     style="height:220px;object-fit:cover;" />
+
+                <div class="card-body">
+
+                    <h4 id="PackageName">
+                        Select Package
+                    </h4>
+
+                    <p id="PackageDescription">
+                        Package Description
+                    </p>
+
+                    <hr />
+
+                    <p>
+                        <b>Hotel :</b>
+                        <span id="HotelName">-</span>
+                    </p>
+
+                    <p>
+                        <b>Location :</b>
+                        <span id="HotelLocation">-</span>
+                    </p>
+
+                    <h4 class="text-success">
+                        ₹ <span id="Price">0</span>
+                    </h4>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+
+        $(function () {
+
+        var packagePrice = 0;
+
+        $("#PackageId").change(function () {
+
+        $.get("/Booking/GetPackageDetails",
+        { id: $(this).val() },
+        function (data) {
+
+        if (data == null) return;
+
+        packagePrice = data.price;
+
+        $("#PackageName").text(data.name);
+        $("#PackageDescription").text(data.description);
+        $("#Price").text(data.price);
+        $("#TotalAmount").val(data.price);
+
+        if (data.image)
+        $("#PackageImage").attr("src", data.image);
+
+        });
+
+        });
+
+        $("#HotelId").change(function () {
+
+        $.get("/Booking/GetHotelDetails",
+        { id: $(this).val() },
+        function (data) {
+
+        if (data == null) return;
+
+        $("#HotelName").text(data.name);
+        $("#HotelLocation").text(data.city);
+
+        });
+
+        });
+
+        $("#Persons").keyup(function () {
+
+        var persons = parseInt($(this).val()) || 1;
+
+        $("#TotalAmount").val(packagePrice * persons);
+
+        });
+
+        });
+
+    </script>
+
+}

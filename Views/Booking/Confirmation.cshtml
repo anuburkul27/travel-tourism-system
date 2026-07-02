@@ -1,0 +1,91 @@
+﻿@model TravelTourismManagementSystem.Models.Booking
+
+@{
+    ViewData["Title"] = "Booking Confirmation";
+}
+
+<div class="container mt-5">
+
+    <div class="card shadow-lg border-success">
+
+        <div class="card-header bg-success text-white text-center">
+            <h2>✅ Booking Confirmed Successfully</h2>
+        </div>
+
+        <div class="card-body">
+
+            <div class="text-center mb-4">
+                <img src="~/images/booking-success.png"
+                     width="180"
+                     class="img-fluid" />
+            </div>
+
+            <table class="table table-bordered">
+
+                <tr>
+                    <th>Booking ID</th>
+                    <td>@Model.BookingId</td>
+                </tr>
+
+                <tr>
+                    <th>Customer Name</th>
+                    <td>@Model.CustomerName</td>
+                </tr>
+
+                <tr>
+                    <th>Package</th>
+                    <td>@Model.Package?.PackageName</td>
+                </tr>
+
+                <tr>
+                    <th>Hotel</th>
+                    <td>@Model.Hotel?.HotelName</td>
+                </tr>
+   
+
+                <tr>
+                    <th>Persons</th>
+                    <td>@Model.Persons</td>
+                </tr>
+
+                <tr>
+                    <th>Travel Date</th>
+                    <td>@Model.TravelDate.ToShortDateString()</td>
+                </tr>
+
+                <tr>
+                    <th>Total Amount</th>
+                    <td class="text-success fw-bold">
+                        ₹@Model.TotalAmount
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>Status</th>
+                    <td>
+                        <span class="badge bg-warning">
+                            @Model.Status
+                        </span>
+                    </td>
+                </tr>
+
+            </table>
+
+            <div class="text-center">
+
+                <a asp-controller="Payment"
+                   asp-action="Index"
+                   asp-route-id="@Model.BookingId"
+                   class="btn btn-success btn-lg">
+
+                    Proceed to Payment
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,231 @@
+﻿@model TravelTourismManagementSystem.Models.Booking
+
+@{
+    ViewData["Title"] = "Book Tour";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow-lg">
+
+        <div class="card-header bg-primary text-white">
+            <h3>🧳 Book Your Tour</h3>
+        </div>
+
+        <div class="card-body">
+
+            <form asp-action="Create" method="post">
+
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="CustomerName" class="form-label"></label>
+                    <input asp-for="CustomerName" class="form-control" />
+                    <span asp-validation-for="CustomerName" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Package</label>
+
+                    <select asp-for="PackageId"
+                            id="package"
+                            class="form-select">
+
+                        <option value="">Select Package</option>
+
+                        @foreach (var p in ViewBag.Packages)
+                        {
+                            <option value="@p.Value">@p.Text</option>
+                        }
+
+                    </select>
+
+                    <span asp-validation-for="PackageId" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">Hotel</label>
+
+                    <select asp-for="HotelId"
+                            id="hotel"
+                            class="form-select">
+
+                        <option value="">Select Hotel</option>
+
+                    </select>
+
+                    <span asp-validation-for="HotelId" class="text-danger"></span>
+
+                </div>
+
+                <div class="text-center mb-4">
+
+                    <img id="hotelImage"
+                         src=""
+                         style="display:none;
+                    width:350px;
+                    height:220px;
+                    object-fit:cover;
+                    border-radius:10px;
+                    border:2px solid #ddd;" />
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="Persons"></label>
+
+                    <input asp-for="Persons"
+                           id="persons"
+                           class="form-control"
+                           min="1" />
+
+                    <span asp-validation-for="Persons"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="TravelDate"></label>
+
+                    <input asp-for="TravelDate"
+                           type="date"
+                           class="form-control" />
+
+                    <span asp-validation-for="TravelDate"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label>Total Amount</label>
+
+                    <input asp-for="TotalAmount"
+                           id="amount"
+                           readonly
+                           class="form-control fw-bold text-success" />
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-success w-100">
+
+                    Book Now
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+
+        $(document).ready(function () {
+
+            // Package Change
+            $("#package").change(function () {
+
+                var packageId = $(this).val();
+
+                $("#hotel").empty();
+
+                $("#hotel").append("<option value=''>Loading...</option>");
+
+                $.get("/Booking/GetHotels?id=" + packageId, function (data) {
+
+                    $("#hotel").empty();
+
+                    $("#hotel").append("<option value=''>Select Hotel</option>");
+
+                    $.each(data, function (i, hotel) {
+
+                        $("#hotel").append(
+                            "<option value='" +
+                            hotel.hotelId +
+                            "'>" +
+                            hotel.hotelName +
+                            "</option>");
+
+                    });
+
+                });
+
+            });
+
+            // Hotel Change
+            $("#hotel").change(function () {
+
+                var hotelId = $(this).val();
+
+                if (hotelId == "")
+                    return;
+
+                $.get("/Booking/GetHotelDetails?id=" + hotelId, function (data) {
+
+                    if (data == null)
+                        return;
+
+                    $("#hotelImage").attr("src", data.imagePath);
+
+                    $("#hotelImage").show();
+
+                    calculateAmount();
+
+                });
+
+            });
+
+            // Persons Change
+            $("#persons").keyup(function () {
+
+                calculateAmount();
+
+            });
+
+            $("#persons").change(function () {
+
+                calculateAmount();
+
+            });
+
+            function calculateAmount() {
+
+                var persons = parseInt($("#persons").val()) || 0;
+
+                var hotelId = $("#hotel").val();
+
+                if (hotelId == "")
+                    return;
+
+                $.get("/Booking/GetHotelDetails?id=" + hotelId, function (data) {
+
+                    if (data != null) {
+
+                        var total = data.price * persons;
+
+                        $("#amount").val(total);
+
+                    }
+
+                });
+
+            }
+
+        });
+
+    </script>
+
+}

@@ -1,0 +1,53 @@
+﻿@model TravelTourismManagementSystem.Models.Booking
+
+@{
+    ViewData["Title"] = "Payment";
+}
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+            <h2>Payment</h2>
+        </div>
+
+        <div class="card-body">
+
+            <h4>Customer : @Model.CustomerName</h4>
+            <h4>Package : @Model.Package?.PackageName</h4>
+            <h4>Hotel : @Model.Hotel?.HotelName</h4>
+            <h4>Total Amount : ₹@Model.TotalAmount</h4>
+
+            <hr />
+
+            <form asp-action="Pay" method="post">
+
+                <input type="hidden" name="bookingId" value="@Model.BookingId" />
+
+                <div class="mb-3">
+
+                    <label>Payment Method</label>
+
+                    <select name="paymentMethod" class="form-control">
+
+                        <option value="UPI">UPI</option>
+                        <option value="Card">Card</option>
+                        <option value="Cash">Cash</option>
+                        <option value="Net Banking">Net Banking</option>
+
+                    </select>
+
+                </div>
+
+                <button class="btn btn-success btn-lg">
+                    Pay Now
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

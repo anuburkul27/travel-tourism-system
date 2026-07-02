@@ -1,0 +1,51 @@
+﻿@model TravelTourismManagementSystem.Models.Package
+
+<div class="card shadow">
+
+    <img src="@Model.ImagePath"
+         height="400">
+
+    <div class="card-body">
+
+        <h2>
+
+            @Model.PackageName
+
+        </h2>
+
+        <h4>
+
+            📍 @Model.Location
+
+        </h4>
+
+        <h4>
+
+            🕒 @Model.Duration
+
+        </h4>
+
+        <h3>
+
+            ₹ @Model.Price
+
+        </h3>
+
+        <p>
+
+            @Model.Description
+
+        </p>
+
+        <a asp-controller="Booking"
+           asp-action="Create"
+           asp-route-id="@Model.PackageId"
+           class="btn btn-success">
+
+            Book Now
+
+        </a>
+
+    </div>
+
+</div>
